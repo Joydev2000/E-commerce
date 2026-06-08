@@ -108,7 +108,7 @@ export default function Login() {
       if (token && token !== "undefined") {
         setTimeout(() => {
           navigate("/admin", { replace: true });
-        }, 3000);
+        }, );
         // 💡 Note: We do NOT set loading to false here.
         // This ensures the button stays disabled and displays "Logging in..."
         // while the browser prepares to redirect the user!
@@ -133,11 +133,7 @@ export default function Login() {
 
       setIsSuccess(false); // ❌ Mark as ERROR → will show red
       setMessage(errorMsg);
-
-    } finally {
-      // This always runs whether login succeeded or failed
-      setLoading(false);
-      
+      setLoading(false); // Set to false to allow user to retry
     }
   };
 
