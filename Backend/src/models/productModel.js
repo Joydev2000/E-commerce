@@ -21,42 +21,12 @@ const productSchema = new mongoose.Schema({
         type: Number,
         required: true
     },
-    stock: {
-        type: Number,
-        required: true
-    },
-    images: [
+   productImages: [
         {
             type: String,
             required: true
         }
     ],
-    category: {
-        type: String,
-        required: true
-    },
-    brand: {
-        type: String,
-        required: true
-    },
-    ratings: {
-        type: Number,
-        required: true
-    },
-    numReviews: {
-        type: Number,
-        required: true
-    },
-    reviews: [
-        {
-            type: mongoose.Schema.Types.ObjectId,
-            ref: "Review"
-        }
-    ],
-    user: {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: "User"
-    },
     createdAt: {
         type: Date,
         default: Date.now

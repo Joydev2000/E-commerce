@@ -142,4 +142,5 @@ const logoutUser = asyncHandler(async (req, res) => {
     .json(new ApiResponse(200, {}, "user logged out successfully"));
 });
 
+
 export { signupUser, loginUser, logoutUser };

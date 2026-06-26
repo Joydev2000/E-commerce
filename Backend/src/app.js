@@ -1,10 +1,10 @@
+import dotenv from "dotenv";
+dotenv.config({ path: "./.env" });
+
 import express from "express";
 import cors from "cors";
 import cookieParsar from "cookie-parser";
-import dotenv from "dotenv";
 import { errorHandler } from "./middlewares/error.middleware.js";
-
-dotenv.config({ path: "./.env" });
 
 const app = express();
 
@@ -41,8 +41,10 @@ app.get("/", (req, res) => {
 
 // routes import
 import AuthRoute from "../src/routes/AuthRoute.js";
+import ProductRoute from "../src/routes/ProductRoute.js";
 
 app.use("/api/v1/auth", AuthRoute);
+app.use("/api/v1/products", ProductRoute);
 
 // routes declartion
 
