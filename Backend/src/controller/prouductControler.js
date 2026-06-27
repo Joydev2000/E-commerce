@@ -60,4 +60,50 @@ const addProduct = asyncHandler(async (req, res) => {
         .json(new ApiResponse(201, product, "Product created successfully"));
 });
 
-export { addProduct }; 
+
+
+
+//  Update Product
+
+
+const updateProduct = asyncHandler(async(req,res)=>{
+    
+    const {id}= req.params;
+    
+    if(!id){
+        throw new ApiError(400,"Product ID is required");
+    }
+
+    const {name,description,price,discountedPrice} = req.body;
+    
+    // Check if product with same name exists  other than same id
+
+    const existingProduct = await Product.findOne({
+        name,
+        _id: { $ne: id },
+    });
+    if (existingProduct) {
+        throw new ApiError(409, "Product with the same name already exists");
+    }
+
+    // Product exists now find that product
+    const product = await Product.findById(id);
+
+    if(!product){
+        throw new ApiError(404,"Product not found");
+    }
+
+    // Update the product
+    const updatedProduct = await Product.findByIdAndUpdate(
+        id,
+        req.body,
+        { new: true }
+    );
+
+    return res.status(200).json(
+        new ApiResponse(200, updatedProduct, "Product updated successfully")
+    );
+
+})
+
+export { addProduct , updateProduct }; 

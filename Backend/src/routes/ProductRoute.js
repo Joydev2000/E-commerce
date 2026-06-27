@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { addProduct } from "../controller/prouductControler.js";
+import { addProduct , updateProduct } from "../controller/prouductControler.js";
 import { upload } from "../middlewares/multer.middleware.js";
 import { verifyJWT } from "../middlewares/auth.middlewares.js";
 
@@ -18,5 +18,12 @@ router.route("/addproduct").post(
   upload.fields([{ name: "productImages", maxCount: 1 }]),
   addProduct
 );
+
+router.route("/update/:id").patch(
+  verifyJWT,
+  upload.fields([{ name: "productImages", maxCount: 1 }]),
+  updateProduct
+);
+
 
 export default router;

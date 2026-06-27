@@ -6,6 +6,10 @@ import cors from "cors";
 import cookieParsar from "cookie-parser";
 import { errorHandler } from "./middlewares/error.middleware.js";
 
+// routes import
+import AuthRoute from "./routes/AuthRoute.js";
+import ProductRoute from "./routes/ProductRoute.js";
+
 const app = express();
 
 app.use(
@@ -17,36 +21,19 @@ app.use(
 
 app.use(express.json({ limit: "20kb" }));
 app.use(express.urlencoded({ extended: true, limit: "20kb" }));
-
 app.use(express.static("public"));
-
 app.use(cookieParsar());
-
-// error handling middleware
-app.use((err, req, res, next) => {
-  const statusCode = err.statusCode || 500;
-
-  res.status(statusCode).json({
-    success: false,
-    message: err.message || "Internal Server Error",
-  });
-});
-
 
 // Home route
 app.get("/", (req, res) => {
   res.send("Welcome Joydev Backend API_1.0!");
 });
 
-
-// routes import
-import AuthRoute from "../src/routes/AuthRoute.js";
-import ProductRoute from "../src/routes/ProductRoute.js";
-
+// API routes
 app.use("/api/v1/auth", AuthRoute);
 app.use("/api/v1/products", ProductRoute);
 
-// routes declartion
-
+// Global error handler — MUST be last
 app.use(errorHandler);
+
 export { app };
